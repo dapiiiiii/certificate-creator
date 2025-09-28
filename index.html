@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Certificate of Achievement</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --paper:#fffdf9;
+      --accent:#3b82f6;
+      --muted:#6b7280;
+      --border:#e6e6e6;
+      --gold:#f59e0b;
+    }
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,#f3f7ff 0%, #ffffff 100%);font-family:Inter,system-ui,Segoe UI,Roboto,Arial;}
+    .wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px}
+    .certificate{
+      width:1000px;max-width:95%;background:var(--paper);box-shadow:0 12px 40px rgba(16,24,40,0.12);border-radius:14px;position:relative;overflow:hidden;padding:48px 56px;border:1px solid var(--border);
+    }
+    /* subtle wave background */
+    .waves{position:absolute;right:-100px;top:-120px;opacity:0.12;transform:rotate(12deg);}
+
+    .header{display:flex;align-items:center;gap:20px;margin-bottom:18px}
+    .logo{width:72px;height:72px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#06b6d4);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-family:'Playfair Display',serif;font-size:22px}
+    .title-block{flex:1}
+    h1{font-family:'Playfair Display',serif;margin:0;font-size:28px;color:#111827}
+    p.subtitle{margin:4px 0 0;color:var(--muted);font-size:14px}
+
+    .border-svg{position:absolute;inset:18px;pointer-events:none}
+
+    .body{padding:22px 10px 10px;text-align:center}
+    .presented{font-size:14px;color:var(--muted);margin-bottom:6px}
+    .name{font-family:'Playfair Display',serif;font-size:40px;margin:6px 0;color:#0f172a}
+    .course{font-size:18px;color:#0f172a;margin:6px 0}
+    .meta{margin-top:18px;display:flex;justify-content:center;gap:40px;align-items:center}
+    .meta .block{min-width:200px}
+    .meta .label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em}
+    .meta .value{font-weight:600;color:#111827;margin-top:6px}
+
+    .desc{margin-top:20px;color:var(--muted);font-size:14px;line-height:1.5}
+
+    .sign-area{display:flex;justify-content:space-between;align-items:center;margin-top:28px}
+    .signature{display:flex;flex-direction:column;align-items:flex-start}
+    .sig-line{border-top:1px solid #e6e6e6;width:220px;margin-top:8px}
+    .issuer{font-weight:600}
+
+    .badge{background:linear-gradient(180deg,var(--gold),#f97316);color:white;padding:10px 14px;border-radius:10px;font-weight:700;box-shadow:0 6px 18px rgba(245,158,11,0.18)}
+
+    footer{display:flex;justify-content:space-between;align-items:center;margin-top:20px;color:var(--muted);font-size:13px}
+
+    /* responsive */
+    @media (max-width:720px){
+      .certificate{padding:28px}
+      .name{font-size:32px}
+      .meta{flex-direction:column;gap:8px}
+      .sign-area{flex-direction:column;gap:12px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="certificate" role="document" aria-label="Certificate of Achievement">
+
+      <!-- decorative wave SVG -->
+      <svg class="waves" width="600" height="400" viewBox="0 0 600 400" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+        <defs>
+          <linearGradient id="g1" x1="0" x2="1">
+            <stop offset="0" stop-color="#60a5fa" />
+            <stop offset="1" stop-color="#06b6d4" />
+          </linearGradient>
+        </defs>
+        <path d="M0 120 C150 200 300 40 600 120 L600 400 L0 400 Z" fill="url(#g1)" />
+      </svg>
+
+      <!-- ornate border SVG -->
+      <svg class="border-svg" viewBox="0 0 1000 700" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+        <rect x="8" y="8" width="984" height="684" rx="12" fill="none" stroke="#e6e6e6" stroke-width="2" />
+        <g stroke="#f3f4f6" stroke-width="1">
+          <path d="M20 40 Q120 10 200 40 T380 40 T560 40 T740 40 T920 40" fill="none" />
+        </g>
+        <g stroke="#f1f5f9" stroke-width="1">
+          <path d="M20 660 Q120 690 200 660 T380 660 T560 660 T740 660 T920 660" fill="none" />
+        </g>
+      </svg>
+
+      <div class="header">
+        <div class="logo">EH</div>
+        <div class="title-block">
+          <h1>Certificate of Achievement</h1>
+          <p class="subtitle">This certifies that the person named below has successfully completed the course</p>
+        </div>
+        <div class="badge">Outstanding</div>
+      </div>
+
+      <div class="body">
+        <div class="presented">Presented to</div>
+        <div class="name" id="recipient">[Recipient Name]</div>
+        <div class="course" id="course">For successfully completing: <strong>[Course Title]</strong></div>
+
+        <p class="desc">This certificate recognizes the dedication and hard work demonstrated during the course. The recipient showed strong commitment to learning and applied best practices in creating clean, accessible, and responsive web solutions.</p>
+
+        <div class="meta" role="group" aria-label="Certificate details">
+          <div class="block">
+            <div class="label">Date</div>
+            <div class="value" id="date">October 20, 2025</div>
+          </div>
+          <div class="block">
+            <div class="label">Certificate ID</div>
+            <div class="value" id="certid">CERT-2025-0001</div>
+          </div>
+          <div class="block">
+            <div class="label">Duration</div>
+            <div class="value" id="duration">40 hours</div>
+          </div>
+        </div>
+
+        <div class="sign-area">
+          <div class="signature">
+            <div class="issuer">Instructor</div>
+            <div class="sig-line"></div>
+            <div style="margin-top:6px;color:var(--muted);font-size:13px">A. Bekele</div>
+          </div>
+
+          <div style="text-align:center">
+            <!-- small seal svg -->
+            <svg width="92" height="92" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+              <defs>
+                <linearGradient id="sg" x1="0" x2="1">
+                  <stop offset="0" stop-color="#f59e0b" />
+                  <stop offset="1" stop-color="#f97316" />
+                </linearGradient>
+              </defs>
+              <circle cx="50" cy="50" r="44" fill="url(#sg)" />
+              <text x="50" y="56" font-size="18" font-family="Playfair Display, serif" text-anchor="middle" fill="#fff">ACH</text>
+            </svg>
+            <div style="margin-top:8px;font-size:12px;color:var(--muted)">Issued by: Web Academy</div>
+          </div>
+
+          <div class="signature" style="align-items:flex-end">
+            <div class="issuer">Director</div>
+            <div class="sig-line" style="margin-left:auto"></div>
+            <div style="margin-top:6px;color:var(--muted);font-size:13px">Y. Desta</div>
+          </div>
+        </div>
+
+        <footer>
+          <div>Location: Addis Ababa, Ethiopia</div>
+          <div>www.example.org</div>
+        </footer>
+      </div>
+
+    </div>
+  </div>
+</body>
+</html>
